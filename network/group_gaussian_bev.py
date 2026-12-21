@@ -34,12 +34,14 @@ class GroupGaussianBEV(nn.Module):
         self.max_scale = float(method_cfg.get("max_scale", 3.0))
         self.point_dim = int(method_cfg.get("point_feature_dim", 9))
         self.nclasses = int(nclasses)
+        # Config lists hold SemanticKITTI 1-based learning-map class ids
+        # (1=car ... 19=traffic-sign); the 20-class logits are 0-based.
         self.thing_class_ids = [
-            int(x) for x in model_cfg.get("thing_class_ids", [1, 2, 3, 4, 5, 6, 7, 8])
+            int(x) - 1 for x in model_cfg.get("thing_class_ids", [1, 2, 3, 4, 5, 6, 7, 8])
         ]
         # Mapped SemanticKITTI ids: bicycle=2, parking=10, other-ground=12, fence=14.
         self.hard_class_ids = [
-            int(x) for x in method_cfg.get("hard_class_ids", [2, 10, 12, 14])
+            int(x) - 1 for x in method_cfg.get("hard_class_ids", [2, 10, 12, 14])
         ]
         self.enable_fg_map = bool(method_cfg.get("enable_fg_map", True))
         self.enable_thing_map = bool(method_cfg.get("enable_thing_map", True))

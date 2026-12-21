@@ -40,11 +40,13 @@ class ptBEVnet(nn.Module):
         self.aux_start_epoch = int(method_cfg.get("aux_start_epoch", 0))
         self.gaussian_aux_weight = float(method_cfg.get("gaussian_aux_weight", 0.03))
         self.gate_strength = float(method_cfg.get("uncertainty_gate_strength", 1.0))
+        # Config lists hold SemanticKITTI 1-based learning-map class ids
+        # (1=car ... 19=traffic-sign); the 20-class logits are 0-based.
         self.thing_class_ids = [
-            int(x) for x in model_cfg.get("thing_class_ids", [1, 2, 3, 4, 5, 6, 7, 8])
+            int(x) - 1 for x in model_cfg.get("thing_class_ids", [1, 2, 3, 4, 5, 6, 7, 8])
         ]
         self.hard_class_ids = [
-            int(x) for x in method_cfg.get("hard_class_ids", [2, 10, 12, 14])
+            int(x) - 1 for x in method_cfg.get("hard_class_ids", [2, 10, 12, 14])
         ]
         self.fuse_instance_heads = bool(method_cfg.get("fuse_instance_heads", False))
 
